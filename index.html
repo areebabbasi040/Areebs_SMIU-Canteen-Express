@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMIU Canteen Express | Order Fresh Campus Meals</title>
+
+  <!-- Bootstrap 5.3.3 CSS via CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons for clean UI indicators -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Custom Stylesheet (linked after Bootstrap as required) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR SECTION ================= -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm canteen-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#hero">
+        <span class="brand-badge">SMIU</span>
+        <span>Canteen Express</span>
+      </a>
+
+      <!-- Mobile toggle button -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible Navigation Links -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu-section">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#checkout-section">Checkout</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <!-- Extra Feature: Dark Mode Toggle -->
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-outline-secondary btn-sm"
+            aria-label="Toggle dark mode"
+          >
+            <i class="bi bi-moon-stars me-1"></i>
+            <span id="theme-toggle-text">Dark Mode</span>
+          </button>
+
+          <!-- Live Cart Counter Pill -->
+          <a href="#cart-panel" class="btn btn-primary btn-sm position-relative">
+            <i class="bi bi-bag-check me-1"></i>
+            Cart
+            <span id="nav-cart-count" class="badge rounded-pill bg-warning text-dark ms-1">
+              0
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+  <header id="hero" class="hero-section py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge text-bg-warning mb-2 px-3 py-2 rounded-pill">
+            <i class="bi bi-clock-history me-1"></i> Ready in 10–15 mins • Main Campus
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Fresh &amp; Affordable Meals at the SMIU Canteen
+          </h1>
+          <p class="lead mb-4 hero-subtitle">
+            Skip the break-time queue. Browse today's freshly prepared student specials,
+            build your tray, and place your pickup order online.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#menu-section" class="btn btn-light btn-lg fw-semibold px-4">
+              Explore Menu
+            </a>
+            <button
+              type="button"
+              id="toggle-specials-btn"
+              class="btn btn-outline-light btn-lg px-4"
+            >
+              Today's Combo Deals
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Dish Preview Card (updated dynamically via jQuery .attr()) -->
+        <div class="col-lg-5">
+          <div class="card shadow-lg border-0 featured-preview-card overflow-hidden">
+            <img
+              id="featured-preview-img"
+              src=""
+              alt="Featured SMIU Canteen Meal"
+              class="card-img-top featured-img"
+            />
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge text-bg-success" id="featured-category-badge">Meal</span>
+                <strong class="text-primary" id="featured-price">Rs. 320</strong>
+              </div>
+              <h5 class="card-title mb-1" id="featured-title">Student Chicken Biryani</h5>
+              <p class="card-text small text-body-secondary mb-0" id="featured-desc">
+                Hover over any dish below to preview it here!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Daily Combo Deals Panel (jQuery slideToggle effect) -->
+      <div id="specials-panel" class="alert alert-light border mt-4 mb-0 shadow-sm" style="display: none;">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <h5 class="alert-heading mb-1">
+              <i class="bi bi-stars text-warning me-1"></i> Today's Student Combo Alert
+            </h5>
+            <p class="mb-0 small">
+              Order any <strong>Meal + Beverage</strong> and enjoy fast-track pickup counter #2
+              at zero extra service fee!
+            </p>
+          </div>
+          <a
+            id="canteen-info-link"
+            href="#checkout-section"
+            target="_self"
+            class="btn btn-sm btn-primary text-nowrap"
+          >
+            Go to Checkout
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= LIVE FEEDBACK ALERT (Bootstrap Alert + jQuery fadeIn/fadeOut) ================= -->
+  <div class="container mt-4">
+    <div
+      id="status-alert"
+      class="alert alert-success alert-dismissible fade show shadow-sm"
+      role="alert"
+      style="display: none;"
+    >
+      <i class="bi bi-check-circle-fill me-2"></i>
+      <span id="status-alert-message">Item updated!</span>
+      <button type="button" class="btn-close" id="close-alert-btn" aria-label="Close"></button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT: MENU & CART GRID ================= -->
+  <main class="container my-4">
+    <div class="row g-4">
+      <!-- Left Column: Search, Filter & Menu Grid -->
+      <section id="menu-section" class="col-lg-8">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+          <div>
+            <h2 class="h3 fw-bold mb-1">Canteen Menu</h2>
+            <p class="text-body-secondary small mb-0">
+              Showing <span id="visible-items-count" class="fw-semibold">0</span> delicious items
+            </p>
+          </div>
+
+          <!-- Extra Feature: Live Search Input -->
+          <div class="search-box">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input
+                type="search"
+                id="menu-search-input"
+                class="form-control"
+                placeholder="Search biryani, chai, burger..."
+                aria-label="Search menu items"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Buttons & Sort Select -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <div class="btn-group flex-wrap" role="group" aria-label="Menu categories">
+            <button type="button" class="btn btn-primary btn-sm filter-btn active" data-category="All">
+              All
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-category="Meals">
+              Meals
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-category="Snacks">
+              Snacks
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-category="Beverages">
+              Beverages
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-category="Desserts">
+              Desserts
+            </button>
+          </div>
+
+          <select id="price-sort-select" class="form-select form-select-sm w-auto" aria-label="Sort menu by price">
+            <option value="default">Sort: Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Menu Cards Grid -->
+        <div id="menu-grid" class="row row-cols-1 row-cols-md-2 g-3">
+          <!-- Menu cards are rendered dynamically from js/script.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="no-results-box" class="alert alert-warning text-center mt-3" style="display: none;">
+          No matching dishes found. Try clearing your search or choosing "All".
+        </div>
+      </section>
+
+      <!-- Right Column: Live Order Cart & Student Checkout Form -->
+      <aside class="col-lg-4">
+        <!-- Cart Card -->
+        <div id="cart-panel" class="card shadow-sm mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="h5 mb-0 fw-bold">
+              <i class="bi bi-cart3 me-1"></i> Your Tray
+            </h3>
+            <button type="button" id="clear-cart-btn" class="btn btn-sm btn-outline-danger">
+              Clear
+            </button>
+          </div>
+          <div class="card-body">
+            <!-- Dynamic Cart Items List (.append() & .remove()) -->
+            <ul id="cart-items-list" class="list-group list-group-flush mb-3"></ul>
+
+            <p id="empty-cart-msg" class="text-body-secondary text-center small my-3">
+              Your tray is empty. Add items from the menu to start your order.
+            </p>
+
+            <!-- Live Totals Breakdown -->
+            <div class="border-top pt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Items Selected</span>
+                <span id="cart-item-count" class="fw-semibold">0</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rs. 0</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-2">
+                <span>Student Discount (5% on Rs. 500+)</span>
+                <span id="cart-discount" class="text-success">- Rs. 0</span>
+              </div>
+              <div class="d-flex justify-content-between fs-5 fw-bold border-top pt-2">
+                <span>Total</span>
+                <span id="cart-total" class="text-primary">Rs. 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Checkout & Validation Form -->
+        <div id="checkout-section" class="card shadow-sm">
+          <div class="card-header">
+            <h3 class="h5 mb-0 fw-bold">
+              <i class="bi bi-person-check me-1"></i> Student Checkout
+            </h3>
+          </div>
+          <div class="card-body">
+            <!-- Validation Error Container (on-page, never alert()) -->
+            <div id="form-error-alert" class="alert alert-danger py-2 small" role="alert" style="display: none;"></div>
+
+            <form id="checkout-form" novalidate>
+              <div class="mb-3">
+                <label for="student-name" class="form-label small fw-semibold">Full Name</label>
+                <input
+                  type="text"
+                  id="student-name"
+                  class="form-control"
+                  placeholder="e.g. Ayesha Khan"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="student-email" class="form-label small fw-semibold">SMIU Email</label>
+                <input
+                  type="email"
+                  id="student-email"
+                  class="form-control"
+                  placeholder="student@smiu.edu.pk"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="student-password" class="form-label small fw-semibold">
+                  Canteen PIN / Password (min 6 chars)
+                </label>
+                <input
+                  type="password"
+                  id="student-password"
+                  class="form-control"
+                  placeholder="Enter at least 6 characters"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="pickup-counter" class="form-label small fw-semibold">Pickup Window</label>
+                <select id="pickup-counter" class="form-select">
+                  <option value="Counter 1 - Immediate (10 mins)">Counter 1 - Immediate (10 mins)</option>
+                  <option value="Counter 2 - Break Time (12:30 PM)">Counter 2 - Break Time (12:30 PM)</option>
+                  <option value="Counter 3 - Afternoon (02:00 PM)">Counter 3 - Afternoon (02:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="confirm-order-check" />
+                <label class="form-check-label small" for="confirm-order-check">
+                  I will collect my order from the SMIU Main Canteen.
+                </label>
+              </div>
+
+              <button type="submit" id="place-order-btn" class="btn btn-success w-100 fw-semibold">
+                <i class="bi bi-bag-heart me-1"></i> Place Canteen Order
+              </button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= ORDER RECEIPT MODAL (Bootstrap Modal Component) ================= -->
+  <div
+    class="modal fade"
+    id="orderReceiptModal"
+    tabindex="-1"
+    aria-labelledby="orderReceiptModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="orderReceiptModalLabel">
+            <i class="bi bi-patch-check-fill me-2"></i> Order Confirmed!
+          </h5>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body" id="receipt-modal-body">
+          <!-- Populated dynamically when order passes validation -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="canteen-footer py-4 mt-5 border-top">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">
+        &copy; 2026 <strong>SMIU Canteen Express</strong> — Built for Web Engineering Lab (Labs 08, 09 &amp; 10).
+      </p>
+      <div class="small text-body-secondary">
+        Open Mon–Sat • 8:30 AM – 5:00 PM • Ground Floor Cafeteria
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery 3.7.1 CDN -->
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Bootstrap 5.3.3 Bundle JS (includes Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Custom Application Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>

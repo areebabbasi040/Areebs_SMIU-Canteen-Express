@@ -1,0 +1,112 @@
+/* =========================================================
+   SMIU Canteen Express — Custom Stylesheet
+   Linked after Bootstrap 5.3.3 CDN
+   ========================================================= */
+
+/* ---------- Theme Custom Properties ---------- */
+:root {
+  --smiu-primary: #0f4c81;
+  --smiu-accent: #f59e0b;
+  --smiu-hero-end: #1b6ca8;
+  --card-hover-shadow: 0 0.75rem 1.5rem rgba(15, 76, 129, 0.14);
+}
+
+[data-bs-theme="dark"] {
+  --smiu-primary: #143657;
+  --smiu-hero-end: #0d2238;
+  --card-hover-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- General Layout & Typography ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- Navbar Styling ---------- */
+.canteen-navbar {
+  background-color: var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.brand-badge {
+  display: inline-block;
+  background-color: var(--smiu-primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.4rem;
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+  background: linear-gradient(135deg, var(--smiu-primary), var(--smiu-hero-end));
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.featured-preview-card {
+  border-radius: 1rem;
+  color: var(--bs-body-color);
+}
+
+.featured-img {
+  height: 200px;
+  object-fit: cover;
+  background-color: #f8f9fa;
+}
+
+/* ---------- Menu Cards & Search ---------- */
+.search-box {
+  min-width: 240px;
+}
+
+.menu-card {
+  border-radius: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.menu-card-img {
+  height: 165px;
+  object-fit: cover;
+  background-color: #f8f9fa;
+}
+
+/* ---------- Cart & Checkout Sidebar ---------- */
+.cart-item-row {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------- Footer ---------- */
+.canteen-footer {
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* ---------- Mobile Adjustments (360px support) ---------- */
+@media (max-width: 576px) {
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .featured-img {
+    height: 170px;
+  }
+}
